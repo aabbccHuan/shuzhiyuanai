@@ -24,6 +24,12 @@
 .DS_Store
 *.pem
 
+# editor (local)
+.vscode/
+
+# 误生成的本地编译输出（非 Next 产物）
+app/**/dist/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

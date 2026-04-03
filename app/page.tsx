@@ -60,7 +60,8 @@ export default function Home() {
         </nav>
 
         <p className="text-xs text-zinc-400 dark:text-zinc-500">
-          题目详情见项目根目录 <code className="rounded bg-zinc-200 px-1 dark:bg-zinc-800">README.md</code>
+          题目详情见项目根目录{" "}
+          <code className="rounded bg-zinc-200 px-1 dark:bg-zinc-800">README.md</code>
         </p>
       </main>
     </div>

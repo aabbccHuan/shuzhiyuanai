@@ -27,7 +27,17 @@ const THINK_DELAY_MS = 1500;
 
 export async function POST(request: Request) {
   // 读取请求体（不做实际处理，仅为接口完整性）
-  await request.text().catch(() => "");
+  // README 约定为 JSON：{ "prompt": "..." }。这里兼容 text/plain，避免前端实现差异导致 415/解析失败。
+  try {
+    const contentType = request.headers.get("content-type") ?? "";
+    if (contentType.includes("application/json")) {
+      await request.json().catch(() => ({}));
+    } else {
+      await request.text().catch(() => "");
+    }
+  } catch {
+    // ignore
+  }
 
   const encoder = new TextEncoder();
 
